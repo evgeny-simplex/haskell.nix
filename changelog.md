@@ -1,6 +1,20 @@
 This file contains a summary of changes to Haskell.nix and `nix-tools`
 that will impact users.
 
+## November 30, 2026
+
+  * GHC 9.12.3 and later for armv7a Android (`ghc9123`, `ghc9124`,
+    `ghc9141` and the `ghc915` snapshot) now emit each module's
+    initializers into `.init_array`, so they run when a library built
+    with them is loaded.  A revert of GHC MR !14157, applied to these
+    compilers to avoid an `llc` crash, dropped the initializers: foreign
+    exports were never registered, a major GC could free the CAFs they
+    use, and freed memory was entered at the next foreign call;
+    cost-centre, IPE and HPC registration was lost as well.  The revert
+    is removed, and `llc` and `opt` of these compilers now come from
+    LLVM 19 with a backport of the LLVM 22 fix of that crash
+    (llvm/llvm-project 4d1f2492).  The patched LLVM is built from source.
+
 ## November 26, 2026
 
   * `ghc914-sh`'s boot libraries now have ordinary hashed unit ids
