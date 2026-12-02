@@ -381,6 +381,7 @@ in {
                 ++ onAndroid (fromUntil "9.12.1" "9.15"  ./patches/ghc/ghc-9.12-static-linker-script-support.patch)
 
                 ++ onAndroid (from      "9.6"            ./patches/ghc/ghc-9.6-COMPAT_R_ARM_PREL31.patch)
+                ++ onAndroid (onAarch32 (fromUntil "9.14" "9.15" ./patches/ghc/ghc-9.14-interpreter-unlock-on-failure.patch))
                 ++ onAndroid (from      "9.10"           ./patches/ghc/ghc-9.10-ignore-libc.patch)
                 # unbreak modern clang with proper _atomic declarations.
                 ++ onAndroid (fromUntil "9.6"  "9.6.5"   ./patches/ghc/7db8c9927fae3369fc4ecff68f80c4cb32eea757.patch)
